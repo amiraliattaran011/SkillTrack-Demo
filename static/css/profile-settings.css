@@ -1,0 +1,458 @@
+/* 1. Root Variables and Global Styles */
+
+:root {
+    --accent-color: #0d6efd;
+    --app-bg: #f6f8fb;
+    --app-surface: #ffffff;
+    --app-text: #212529;
+    --app-muted: #6c757d;
+    --app-border: #e4e8ef;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--app-bg);
+    color: var(--app-text);
+}
+
+a {
+    color: var(--accent-color);
+}
+
+
+/* 2. Primary Buttons */
+
+.btn-primary {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    filter: brightness(0.92);
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+
+/* 3. Navbar and Brand */
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.navbar-brand .blue {
+    color: var(--accent-color);
+}
+
+.navbar-brand .black {
+    color: #212529;
+}
+
+.app-navbar {
+    position: relative;
+    z-index: 1100;
+}
+
+
+/* 4. Profile Avatar and Dropdown Menu */
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--accent-color);
+    color: #ffffff;
+    font-weight: 700;
+    border: 2px solid var(--app-surface);
+    box-shadow: 0 0 0 1px var(--accent-color);
+    cursor: pointer;
+    padding: 0;
+    text-decoration: none;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 230px;
+    padding: 8px 0;
+    background: var(--app-surface);
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.13);
+    z-index: 1200;
+}
+
+.profile-menu:hover .profile-dropdown,
+.profile-menu:focus-within .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 16px;
+    overflow-wrap: anywhere;
+}
+
+.profile-dropdown small,
+.muted-text {
+    color: var(--app-muted);
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 16px;
+    color: var(--app-text);
+    text-decoration: none;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown a:focus {
+    background: var(--app-bg);
+}
+
+.profile-dropdown hr {
+    margin: 6px 0;
+    border-color: var(--app-border);
+}
+
+.profile-dropdown .logout-link {
+    color: #dc3545;
+}
+
+
+/* 5. Page Headings */
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 750;
+    margin-bottom: 0.4rem;
+}
+
+.page-heading p {
+    color: var(--app-muted);
+    margin: 0;
+}
+
+
+/* 6. Cards and Settings Layout */
+
+.settings-card,
+.plan-card,
+.current-plan-banner {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 12px rgba(20, 35, 60, 0.035);
+}
+
+.settings-card h2 {
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.settings-narrow {
+    max-width: 780px;
+}
+
+
+/* 7. Profile Picture Preview */
+
+.profile-preview {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.large-avatar {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-color);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 1.8rem;
+}
+
+
+/* 8. Personalization and Color Picker */
+
+.color-picker-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.personalization-preview {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem;
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+}
+
+.preview-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+
+/* 9. Subscription Plan Cards */
+
+.demo-badge {
+    background: #fff3cd;
+    color: #664d03;
+    border-radius: 999px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.current-plan-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.plan-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.plan-card h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.6rem;
+}
+
+.plan-current {
+    border: 2px solid var(--accent-color);
+}
+
+.current-label {
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.5rem;
+    flex: 1;
+}
+
+.plan-features li {
+    padding: 0.55rem 0 0.55rem 1.6rem;
+    position: relative;
+    border-bottom: 1px solid var(--app-border);
+}
+
+.plan-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: 800;
+}
+
+.demo-disclaimer {
+    color: var(--app-muted);
+    font-size: 0.92rem;
+}
+
+
+/* 10. Form Controls */
+
+.form-control,
+.form-select {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+    border-color: var(--app-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.2rem
+        color-mix(
+            in srgb,
+            var(--accent-color) 22%,
+            transparent
+        );
+}
+
+
+/* 11. Dark Theme */
+
+html[data-theme="dark"] body,
+body[data-theme="dark"] {
+    --app-bg: #111827;
+    --app-surface: #1f2937;
+    --app-text: #e5e7eb;
+    --app-muted: #aab4c3;
+    --app-border: #374151;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] .navbar,
+body[data-theme="dark"] .navbar {
+    background: var(--app-surface) !important;
+    border-color: var(--app-border) !important;
+}
+
+html[data-theme="dark"] .navbar-brand .black,
+body[data-theme="dark"] .navbar-brand .black {
+    color: var(--app-text);
+}
+
+html[data-theme="dark"] .text-muted,
+body[data-theme="dark"] .text-muted {
+    color: var(--app-muted) !important;
+}
+
+html[data-theme="dark"] .form-text,
+body[data-theme="dark"] .form-text {
+    color: var(--app-muted);
+}
+
+html[data-theme="dark"] .btn-outline-secondary,
+body[data-theme="dark"] .btn-outline-secondary {
+    color: var(--app-text);
+    border-color: var(--app-border);
+}
+
+
+/* 12. System Theme Preference */
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="system"] body,
+    body[data-theme="system"] {
+        --app-bg: #111827;
+        --app-surface: #1f2937;
+        --app-text: #e5e7eb;
+        --app-muted: #aab4c3;
+        --app-border: #374151;
+
+        color-scheme: dark;
+    }
+
+    html[data-theme="system"] .navbar,
+    body[data-theme="system"] .navbar {
+        background: var(--app-surface) !important;
+        border-color: var(--app-border) !important;
+    }
+
+    html[data-theme="system"] .navbar-brand .black,
+    body[data-theme="system"] .navbar-brand .black {
+        color: var(--app-text);
+    }
+
+    html[data-theme="system"] .text-muted,
+    body[data-theme="system"] .text-muted {
+        color: var(--app-muted) !important;
+    }
+
+    html[data-theme="system"] .form-text,
+    body[data-theme="system"] .form-text {
+        color: var(--app-muted);
+    }
+
+    html[data-theme="system"] .btn-outline-secondary,
+    body[data-theme="system"] .btn-outline-secondary {
+        color: var(--app-text);
+        border-color: var(--app-border);
+    }
+}
+
+
+/* 13. Responsive Layout */
+
+@media (max-width: 767.98px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .demo-badge {
+        white-space: normal;
+    }
+}
+
+
+/* 14. Persian and RTL Layout */
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+html[dir="rtl"] .profile-dropdown {
+    right: auto;
+    left: 0;
+}
+
+html[dir="rtl"] .plan-features li {
+    padding: 0.55rem 1.6rem 0.55rem 0;
+}
+
+html[dir="rtl"] .plan-features li::before {
+    left: auto;
+    right: 0;
+}
+
+html[dir="rtl"] .personalization-preview .ms-auto {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+html[dir="rtl"] .profile-preview {
+    flex-direction: row;
+}
