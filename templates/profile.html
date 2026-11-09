@@ -1,0 +1,267 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ t('profile') }} - SkillTrack
+{% endblock %}
+
+{% block main %}
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <div>
+            <h1>{{ t('profile') }}</h1>
+            <p>{{ t('profile_intro') }}</p>
+        </div>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="row g-4">
+
+        <!-- Profile Picture -->
+        <div class="col-lg-5">
+            <section class="settings-card h-100">
+                <h2 class="h5">
+                    {{ t('profile_picture') }}
+                </h2>
+
+                <!-- Current Profile Picture -->
+                <div class="profile-preview">
+                    {% if user['profile_photo'] %}
+                        <img
+                            class="large-avatar"
+                            src="{{ url_for(
+                                'static',
+                                filename='uploads/avatars/' ~ user['profile_photo']
+                            ) }}"
+                            alt="Profile picture"
+                        >
+                    {% else %}
+                        <div class="large-avatar avatar-initial">
+                            {{ user['username'][0] | upper }}
+                        </div>
+                    {% endif %}
+
+                    <div>
+                        <strong>{{ user['username'] }}</strong>
+
+                        <div class="muted-text">
+                            {{ t('image_formats') }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Profile Picture -->
+                <form
+                    method="post"
+                    action="{{ url_for('account.upload_profile_photo') }}"
+                    enctype="multipart/form-data"
+                    class="mt-3"
+                >
+                    <input
+                        type="hidden"
+                        name="_csrf_token"
+                        value="{{ account_csrf_token() }}"
+                    >
+
+                    <label for="photo" class="form-label">
+                        {{ t('choose_picture') }}
+                    </label>
+
+                    <input
+                        class="form-control"
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/png,image/jpeg,image/webp"
+                        required
+                    >
+
+                    <button
+                        class="btn btn-primary mt-3"
+                        type="submit"
+                    >
+                        {{ t('upload_picture') }}
+                    </button>
+                </form>
+
+                <!-- Remove Profile Picture -->
+                {% if user['profile_photo'] %}
+                    <form
+                        method="post"
+                        action="{{ url_for('account.remove_profile_photo') }}"
+                        class="mt-2"
+                    >
+                        <input
+                            type="hidden"
+                            name="_csrf_token"
+                            value="{{ account_csrf_token() }}"
+                        >
+
+                        <button
+                            class="btn btn-outline-danger"
+                            type="submit"
+                        >
+                            {{ t('remove_picture') }}
+                        </button>
+                    </form>
+                {% endif %}
+            </section>
+        </div>
+
+        <!-- Account Information and Password -->
+        <div class="col-lg-7">
+
+            <!-- Account Information -->
+            <section class="settings-card">
+                <h2 class="h5">
+                    {{ t('account_info') }}
+                </h2>
+
+                <form
+                    method="post"
+                    action="{{ url_for('account.profile') }}"
+                >
+                    <input
+                        type="hidden"
+                        name="_csrf_token"
+                        value="{{ account_csrf_token() }}"
+                    >
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label">
+                            {{ t('username') }}
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="text"
+                            id="username"
+                            name="username"
+                            minlength="3"
+                            maxlength="80"
+                            value="{{ user['username'] }}"
+                            required
+                        >
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            {{ t('email') }}
+                            <span class="muted-text">
+                                ({{ t('optional') }})
+                            </span>
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="email"
+                            id="email"
+                            name="email"
+                            maxlength="254"
+                            value="{{ user['email'] or '' }}"
+                            placeholder="you@example.com"
+                        >
+
+                        <div class="form-text">
+                            {{ t('email_note') }}
+                        </div>
+                    </div>
+
+                    <!-- Save Profile -->
+                    <button
+                        class="btn btn-primary"
+                        type="submit"
+                    >
+                        {{ t('save_profile') }}
+                    </button>
+                </form>
+            </section>
+
+            <!-- Change Password -->
+            <section class="settings-card mt-4">
+                <h2 class="h5">
+                    {{ t('change_password') }}
+                </h2>
+
+                <form
+                    method="post"
+                    action="{{ url_for('account.change_password') }}"
+                >
+                    <input
+                        type="hidden"
+                        name="_csrf_token"
+                        value="{{ account_csrf_token() }}"
+                    >
+
+                    <!-- Current Password -->
+                    <div class="mb-3">
+                        <label
+                            for="current_password"
+                            class="form-label"
+                        >
+                            {{ t('current_password') }}
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="password"
+                            id="current_password"
+                            name="current_password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- New Password -->
+                    <div class="mb-3">
+                        <label
+                            for="new_password"
+                            class="form-label"
+                        >
+                            {{ t('new_password') }}
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="password"
+                            id="new_password"
+                            name="new_password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- Confirm New Password -->
+                    <div class="mb-3">
+                        <label
+                            for="confirmation"
+                            class="form-label"
+                        >
+                            {{ t('confirm_password') }}
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="password"
+                            id="confirmation"
+                            name="confirmation"
+                            minlength="8"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- Update Password -->
+                    <button
+                        class="btn btn-outline-primary"
+                        type="submit"
+                    >
+                        {{ t('update_password') }}
+                    </button>
+                </form>
+            </section>
+        </div>
+    </div>
+{% endblock %}

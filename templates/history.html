@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Practice History{% endblock %}
+
+{% block main %}
+<div class="container text-start">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h1>Practice History</h1>
+        <p class="text-muted">
+            Review your practice sessions and see how much time you've invested in learning.
+        </p>
+    </div>
+
+    <!-- Practice Summary -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Practice Time</p>
+                    <h2 class="mb-0">{{ total_minutes // 60 }}h {{ total_minutes % 60 }}m</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-2">Total Sessions</p>
+                    <h2 class="mb-0">{{ sessions|length }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Practice Sessions Table -->
+    <div class="card">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h5 class="mb-0">All Practice Sessions</h5>
+
+            <a href="{{ url_for('add_session') }}"
+               class="btn btn-sm btn-primary">
+                + Log Practice
+            </a>
+        </div>
+
+        <div class="card-body">
+            {% if sessions %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Skill</th>
+                                <th>Duration</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for session in sessions %}
+                                <tr>
+                                    <td>{{ session.date }}</td>
+                                    <td>{{ session.skill_name }}</td>
+                                    <td>{{ session.duration_minutes }} min</td>
+                                    <td>{{ session.notes or "—" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <h5>No practice sessions yet</h5>
+
+                    <p class="text-muted">
+                        Your practice history will appear here after you log your first session.
+                    </p>
+
+                    <a href="{{ url_for('add_session') }}"
+                       class="btn btn-primary">
+                        Log Your First Session
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

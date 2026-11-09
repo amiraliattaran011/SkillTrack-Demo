@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ t('settings') }} - SkillTrack
+{% endblock %}
+
+{% block main %}
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <div>
+            <h1>{{ t('personalization') }}</h1>
+            <p>{{ t('personalization_intro') }}</p>
+        </div>
+    </div>
+
+    <!-- Personalization Settings -->
+    <section class="settings-card settings-narrow">
+
+        <form method="post" action="{{ url_for('account.settings') }}">
+
+            <!-- CSRF Protection -->
+            <input
+                type="hidden"
+                name="_csrf_token"
+                value="{{ account_csrf_token() }}"
+            >
+
+            <!-- Appearance Theme -->
+            <div class="mb-4">
+                <label for="theme" class="form-label">
+                    {{ t('appearance') }}
+                </label>
+
+                <select
+                    class="form-select"
+                    id="theme"
+                    name="theme"
+                >
+                    <option
+                        value="system"
+                        {% if user['theme'] == 'system' %}selected{% endif %}
+                    >
+                        {{ t('system_theme') }}
+                    </option>
+
+                    <option
+                        value="light"
+                        {% if user['theme'] == 'light' %}selected{% endif %}
+                    >
+                        {{ t('light') }}
+                    </option>
+
+                    <option
+                        value="dark"
+                        {% if user['theme'] == 'dark' %}selected{% endif %}
+                    >
+                        {{ t('dark') }}
+                    </option>
+                </select>
+
+                <div class="form-text">
+                    {{ t('theme_saved_note')
+                        if t('theme_saved_note') != 'theme_saved_note'
+                        else 'Your choice is saved to your account and applies across pages.'
+                    }}
+                </div>
+            </div>
+
+            <!-- Accent Color -->
+            <div class="mb-4">
+                <label for="accent_color" class="form-label">
+                    {{ t('accent_color') }}
+                </label>
+
+                <div class="color-picker-row">
+                    <input
+                        class="form-control form-control-color"
+                        type="color"
+                        id="accent_color"
+                        name="accent_color"
+                        value="{{ user['accent_color'] or '#0d6efd' }}"
+                        title="{{ t('accent_color') }}"
+                    >
+
+                    <span class="muted-text">
+                        {{ t('accent_note') }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Language -->
+            <div class="mb-4">
+                <label for="language" class="form-label">
+                    {{ t('language') }}
+                </label>
+
+                <select
+                    class="form-select"
+                    id="language"
+                    name="language"
+                >
+                    <option
+                        value="en"
+                        {% if user['language'] == 'en' %}selected{% endif %}
+                    >
+                        English
+                    </option>
+
+                    <option
+                        value="fa"
+                        {% if user['language'] == 'fa' %}selected{% endif %}
+                    >
+                        فارسی
+                    </option>
+                </select>
+            </div>
+
+            <!-- Personalization Preview -->
+            <div class="personalization-preview">
+
+                {% set accent_color = user['accent_color'] or '#0d6efd' %}
+
+<span
+    class="preview-dot"
+    style="--preview-color: {{ accent_color }};"
+></span>
+
+                <div>
+                    <strong>{{ t('preview') }}</strong>
+
+                    <p class="mb-0 muted-text">
+                        {{ t('preview_note') }}
+                    </p>
+                </div>
+
+                <button
+    class="btn btn-primary ms-auto"
+    type="button"
+    style=
+        "--accent-color: {{ user.get('accent_color') or '#0d6efd' }};
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);"
+>
+    {{ t('sample') }}
+</button>
+
+            </div>
+
+            <!-- Save Preferences -->
+            <button
+                class="btn btn-primary mt-4"
+                type="submit"
+            >
+                {{ t('save_preferences') }}
+            </button>
+
+        </form>
+
+    </section>
+
+{% endblock %}

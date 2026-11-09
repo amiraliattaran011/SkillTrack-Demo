@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ t('subscription') }} - SkillTrack
+{% endblock %}
+
+{% block main %}
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <div>
+            <h1>{{ t('choose_plan') }}</h1>
+            <p>{{ t('compare_plans') }}</p>
+        </div>
+
+        <span class="demo-badge">
+            {{ t('demo_mode') }}
+        </span>
+    </div>
+
+    <!-- Current Subscription Plan -->
+    <div class="current-plan-banner">
+        <div>
+            <span class="muted-text">
+                {{ t('current_plan') }}
+            </span>
+
+            <h2 class="h4 mb-1">
+                {{ current_plan }}
+            </h2>
+
+            {% if subscription_until %}
+                <small class="muted-text">
+                    Demo access until {{ subscription_until[:10] }}
+                </small>
+            {% else %}
+                <small class="muted-text">
+                    {% if current_plan == 'Free' %}
+                        {{ t('no_expiry') }}
+                    {% else %}
+                        {{ t('demo_subscription') }}
+                    {% endif %}
+                </small>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Available Subscription Plans -->
+    <div class="row g-4 mt-1">
+        {% for key, plan in plans.items() %}
+            <div class="col-md-4">
+                <section
+                    class="plan-card {% if key == current_plan %}plan-current{% endif %}"
+                >
+                    <!-- Current Plan Badge -->
+                    {% if key == current_plan %}
+                        <span class="current-label">
+                            {{ t('current_plan_badge') }}
+                        </span>
+                    {% endif %}
+
+                    <!-- Plan Information -->
+                    <h2>{{ plan.name }}</h2>
+
+                    <p class="muted-text">
+                        {{ t(plan.description_key) }}
+                    </p>
+
+                    <!-- Plan Features -->
+                    <ul class="plan-features">
+                        {% for feature in plan.features %}
+                            <li>
+                                {{ t(feature) }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+
+                    <!-- Plan Selection -->
+                    <form
+                        method="post"
+                        action="{{ url_for('account.subscription') }}"
+                    >
+                        <!-- CSRF Protection -->
+                        <input
+                            type="hidden"
+                            name="_csrf_token"
+                            value="{{ account_csrf_token() }}"
+                        >
+
+                        <!-- Selected Plan -->
+                        <input
+                            type="hidden"
+                            name="plan"
+                            value="{{ key }}"
+                        >
+
+                        {% if key == current_plan %}
+                            <!-- Current Plan Button -->
+                            <button
+                                class="btn btn-outline-secondary w-100"
+                                type="button"
+                                disabled
+                            >
+                                {{ t('current_plan_badge') }}
+                            </button>
+
+                        {% elif key == 'Free' %}
+                            <!-- Switch to Free Plan -->
+                            <button
+                                class="btn btn-outline-primary w-100"
+                                type="submit"
+                            >
+                                {{ t('switch_free') }}
+                            </button>
+
+                        {% else %}
+                            <!-- Activate Demo Subscription -->
+                            <button
+                                class="btn btn-primary w-100"
+                                type="submit"
+                            >
+                                {{ t('try_demo') }}
+                                {{ key }}
+                                {{ t('demo_suffix') }}
+                            </button>
+                        {% endif %}
+                    </form>
+                </section>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Demo Subscription Disclaimer -->
+    <p class="demo-disclaimer mt-4">
+        <strong>{{ t('demo_mode') }}:</strong>
+        {{ t('demo_disclaimer') }}
+    </p>
+{% endblock %}
