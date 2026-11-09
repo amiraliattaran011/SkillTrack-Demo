@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+
+        <!-- http://getbootstrap.com/docs/5.3/ -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+        <!-- https://favicon.io/emoji-favicons/employee-skill/ -->
+        <link href="/static/Skill_Development_Tracking_Icon-removebg-preview.png" rel="icon">
+
+        <link href="/static/css/styles.css" rel="stylesheet">
+
+        <title>SkillTrack: {% block title %}{% endblock %}</title>
+
+    </head>
+
+    <body>
+
+
+<nav class="navbar navbar-expand-md navbar-light bg-white border-bottom">
+    <div class="container-fluid">
+
+        <!-- SkillTrack Logo -->
+        <a class="navbar-brand" href="/">
+            <span class="blue">Skill</span><span class="black">Track</span>
+        </a>
+
+        <!-- Mobile Navigation Button -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <!-- Main Navigation -->
+            <ul class="navbar-nav me-auto">
+                {% if session.get("user_id") %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/goals">Goals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/history">Practice History</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <!-- Profile Menu -->
+            <ul class="navbar-nav ms-auto align-items-md-center">
+                {% if session.get("user_id") %}
+                    <li class="nav-item profile-menu">
+                        <a href="{{ url_for('profile') }}"
+                           class="profile-avatar"
+                           aria-label="Open profile"
+                           aria-haspopup="true">
+                            {{ session.get("username", "U")[0]|upper }}
+                        </a>
+
+                        <div class="profile-dropdown">
+                            <div class="profile-dropdown-header">
+                                <strong>{{ session.get("username", "User") }}</strong>
+                                <small>SkillTrack Account</small>
+                            </div>
+
+                            <a href="{{ url_for('profile') }}">My Profile</a>
+                            <a href="{{ url_for('subscription') }}">Subscription</a>
+                            <a href="{{ url_for('settings') }}">Settings</a>
+
+                            <hr>
+
+                            <span class="logout-link" aria-disabled="true">Demo Preview</span>
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">Log In</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <header>
+            <div class="alert alert-primary mb-0 text-center" role="alert">
+                {{ messages | join(" ") }}
+            </div>
+        </header>
+    {% endif %}
+
+{% endwith %}
+
+        <div class="container pt-3">
+            <div class="alert alert-info text-center mb-0" role="note">
+                <strong>Demo Preview</strong> · You are viewing a read-only sample. Forms and data changes are disabled.
+            </div>
+        </div>
+
+        <main class="container py-5 text-center">
+            {% block main %}{% endblock %}
+        </main>
+
+        <script>
+            // Keep the original interface visible, but make every form non-interactive.
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('form').forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        event.preventDefault();
+                    });
+                    form.querySelectorAll('input, select, textarea, button').forEach(function (control) {
+                        control.disabled = true;
+                        control.setAttribute('aria-disabled', 'true');
+                    });
+                });
+                document.querySelectorAll('button[type="submit"]').forEach(function (button) {
+                    button.disabled = true;
+                });
+            });
+        </script>
+
+        <footer class="mb-5">
+            <form action="https://validator.w3.org/check" class="text-center" enctype="multipart/form-data" method="post" target="_blank">
+                <input name="doctype" type="hidden" value="HTML5">
+                <input name="fragment" type="hidden">
+                <input alt="Validate" src="/static/I_heart_validator.png" type="image"> <!-- https://validator.w3.org/ -->
+            </form>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Adapted from https://stackoverflow.com/a/10162353
+                    const html = '<!DOCTYPE ' +
+                    document.doctype.name +
+                    (document.doctype.publicId ? ' PUBLIC "' + document.doctype.publicId + '"' : '') +
+                    (!document.doctype.publicId && document.doctype.systemId ? ' SYSTEM' : '') +
+                    (document.doctype.systemId ? ' "' + document.doctype.systemId + '"' : '') +
+                    '>\n' + document.documentElement.outerHTML;
+                    document.querySelector('form[action="https://validator.w3.org/check"] > input[name="fragment"]').value = html;
+                });
+            </script>
+        </footer>
+
+    </body>
+
+</html>
